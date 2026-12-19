@@ -1,0 +1,3 @@
+# An improvement's and a Plan's log is append-only, one record per line: two branches that each appended
+# merge by keeping both, with no conflict. Never edit a record; a correction is a new one.
+*-log.jsonl merge=union

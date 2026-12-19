@@ -1,0 +1,19 @@
+{
+   "s_id": "claude-code-sonnet",
+   "label": "Claude Sonnet (Claude Code)",
+   "model_id": "sonnet",
+   "provider_type": "claude_code",
+   "context_window": 200000,
+   "supports_streaming": true,
+   "supports_tools": true,
+   "supports_vision": false,
+   "supports_json_mode": false,
+   "supports_realtime": false,
+   "input_price_per_million": "0",
+   "cached_input_price_per_million": "0",
+   "cache_write_price_per_million": "0",
+   "output_price_per_million": "0",
+   "pricing_configured": true,
+   "is_active": true,
+   "recommended": true
+}

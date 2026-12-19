@@ -1,0 +1,20 @@
+{
+   "s_id": "gpt-realtime",
+   "label": "GPT Realtime",
+   "model_id": "gpt-realtime",
+   "provider_type": "openai",
+   "context_window": 32000,
+   "supports_streaming": false,
+   "supports_tools": false,
+   "supports_vision": false,
+   "supports_json_mode": false,
+   "supports_realtime": true,
+   "voice": "cedar",
+   "input_price_per_million": "4.00",
+   "cached_input_price_per_million": "0.40",
+   "cache_write_price_per_million": "5.00",
+   "output_price_per_million": "16.00",
+   "pricing_configured": true,
+   "is_active": true,
+   "recommended": false
+}
