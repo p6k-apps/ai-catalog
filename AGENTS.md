@@ -14,8 +14,9 @@ entry is held to, and says where each price came from.
 
 - **A price or a fact changes**: edit the entry's file. Every instance reads it at its next fetch, within a day, and every workspace's pick reads it from then on, and a
   call is costed at it from then on; usage already recorded keeps its cost.
-- **A vendor retires a model**: never delete its file. Set `is_active: false` and `replaced_by` to the entry that
-  answers instead, which must be of the same `provider_type`. Workspaces keep their picks of it, and their calls go
+- **A vendor retires a model, or p6k moves every workspace off one**: never delete its file. Set
+  `is_active: false` and `replaced_by` to the entry that answers instead, which must be of the same
+  `provider_type`. Workspaces keep their picks of it, and their calls go
   to the replacement with a warning.
 - **A new model**: a new file, named for its id. A new vendor identifier is a new entry, never an edit to an
   existing entry's `model_id`, since a workspace's picks name the entry.

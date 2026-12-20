@@ -1,6 +1,6 @@
 ---
 created_at: 2026-12-19T19:09:30Z
-updated_at: 2026-12-20T19:56:20Z
+updated_at: 2026-12-20T20:03:02Z
 ---
 
 # The models — p6k's AI model catalog
@@ -27,7 +27,8 @@ built-in copy, for an instance that has not fetched yet.
 - **One `recommended: true` per `provider_type`**, never a realtime model: the model a newly saved provider of
   that type is given.
 - **A retired entry is kept**, `is_active: false`, with `replaced_by` naming an entry of the same
-  `provider_type`. A chain of replacements ends at an active entry and never loops.
+  `provider_type`. An entry is retired when its vendor stops serving it, or when p6k moves every workspace off it
+  while the vendor still does. A chain of replacements ends at an active entry and never loops.
 - **An instance checks these rules it can check before taking a commit**: a file that is not one entry, or names
   another id; an entry without a label, model ID or provider type; a `replaced_by` that names no entry, another
   provider type, or loops; two active recommended entries for one provider type. A commit that breaks any is
@@ -44,7 +45,7 @@ built-in copy, for an instance that has not fetched yet.
 | `claude-opus-5-5`    | anthropic     | `claude-opus-5-5`    | no          | yes    | -      | 4.00  | 0.20         | 5.00        | 20.00  |
 | `claude-haiku-5-5`   | anthropic     | `claude-haiku-5-5`   | no          | yes    | -      | 0.10  | 0.01         | 0.125       | 0.50   |
 | `claude-fable-5-2`   | anthropic     | `claude-fable-5-2`   | no          | yes    | -      | 8.00  | 0.20         | 10.00       | 40.00  |
-| `claude-sonnet-4-6`  | anthropic     | `claude-sonnet-4-6`  | no          | yes    | -      | 3.00  | 0.30         | 3.75        | 15.00  |
+| `claude-sonnet-4-6`  | anthropic     | `claude-sonnet-4-6`  | no          | no     | -      | 3.00  | 0.30         | 3.75        | 15.00  |
 | `gpt-6.2-sol`        | openai        | `gpt-6.2-sol`        | yes         | yes    | low    | 2.00  | 0.10         | 2.50        | 10.00  |
 | `gpt-realtime`       | openai        | `gpt-realtime`       | no          | yes    | -      | 4.00  | 0.40         | 5.00        | 16.00  |
 | `ollama-default`     | ollama        | `llama3`             | yes         | yes    | -      | 0     | 0            | 0           | 0      |
@@ -64,8 +65,9 @@ built-in copy, for an instance that has not fetched yet.
   the whole request at 5× every rate ($0.50 / $2.50), which one card cannot say (p6k's catalog SPEC § The
   long-context band).
 - **`claude-sonnet-4-6`**: Anthropic's published $3.00 / $15.00; cache read at 0.1× input and cache write at 1.25×
-  (5-minute TTL), derived from the input rate. Checked 2026-08-01. Its context window is 1M, re-read 2026-12-20. It
-  is not retired, so it keeps no `replaced_by`; workspaces that picked it keep it.
+  (5-minute TTL), derived from the input rate. Checked 2026-08-01. Its context window is 1M, re-read 2026-12-20.
+  **Retired by p6k, replaced by `claude-sonnet-5-5`**, though Anthropic still serves it: every workspace's pick of
+  it is answered by Sonnet 5.5, which is current and a third cheaper. Decided 2026-12-20.
 - **`gpt-realtime`**'s are the published text rates; realtime audio is billed per minute, which no column holds.
   It supports none of the chat features: its tools run inside a realtime session. Its voice is `cedar`.
 - **`ollama-default`** supports no tools: whether a local model handles them depends on the model, and a pick can
