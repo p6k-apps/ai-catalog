@@ -15,8 +15,8 @@ entry is held to, and says where each price came from.
 - **A price or a fact changes**: edit the entry's file. Every instance reads it at its next fetch, within a day, and every workspace's pick reads it from then on, and a
   call is costed at it from then on; usage already recorded keeps its cost.
 - **A vendor retires a model**: never delete its file. Set `is_active: false` and `replaced_by` to the entry that
-  answers instead, which must be of the same `provider_type`. Workspaces keep their picks of it, and their calls go
-  to the replacement with a warning.
+  answers instead, which must be of the same `provider_type`. At each instance's next start or fetch, every
+  workspace's pick of it becomes a pick of the replacement, keeping its default and effort settings.
 - **A new model**: a new file, named for its id. A new vendor identifier is a new entry, never an edit to an
   existing entry's `model_id`, since a workspace's picks name the entry.
 - **The recommended model** (`recommended: true`) is the one a newly saved provider of that type is given: one per
@@ -27,6 +27,12 @@ entry is held to, and says where each price came from.
 Nothing here is checked before it is pushed: walk the SPEC's rules by hand. Each instance checks the ones it can
 when it fetches, and refuses a commit that breaks one, keeping the catalog it had: a mistake stops the catalog
 moving everywhere until it is fixed.
+
+**Test a change on your own instance before you push it.** A commit on `main` here reaches every instance within a
+day, whatever p6k code it runs. Set `AI_CATALOG_REPOSITORY` in your p6k checkout's `.env` to the absolute path of
+this clone, commit the change here, restart your instance (`make instance restart`) and read the models back, then
+make a call on any new model. The instance reads this clone's commits, not its unsaved edits. A model the p6k code
+on `main` cannot call yet waits here until that code is on `main`.
 
 **p6k's built-in copy** (`plagentics/system/ai-model-catalog/models/` in the p6k repository) is what an instance
 reads until its first fetch lands. Copy these files there when they change in a way a new instance should have
