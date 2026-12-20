@@ -1,6 +1,6 @@
 ---
 created_at: 2026-12-19T19:09:30Z
-updated_at: 2026-12-19T21:45:59Z
+updated_at: 2026-12-20T19:56:20Z
 ---
 
 # The models — p6k's AI model catalog
@@ -40,7 +40,11 @@ built-in copy, for an instance that has not fetched yet.
 
 | Entry                | Provider type | Model ID             | Recommended | Active | Effort | Input | Cached input | Cache write | Output |
 | -------------------- | ------------- | -------------------- | ----------- | ------ | ------ | ----- | ------------ | ----------- | ------ |
-| `claude-sonnet-4-6`  | anthropic     | `claude-sonnet-4-6`  | yes         | yes    | -      | 3.00  | 0.30         | 3.75        | 15.00  |
+| `claude-sonnet-5-5`  | anthropic     | `claude-sonnet-5-5`  | yes         | yes    | -      | 2.00  | 0.10         | 2.50        | 10.00  |
+| `claude-opus-5-5`    | anthropic     | `claude-opus-5-5`    | no          | yes    | -      | 4.00  | 0.20         | 5.00        | 20.00  |
+| `claude-haiku-5-5`   | anthropic     | `claude-haiku-5-5`   | no          | yes    | -      | 0.10  | 0.01         | 0.125       | 0.50   |
+| `claude-fable-5-2`   | anthropic     | `claude-fable-5-2`   | no          | yes    | -      | 8.00  | 0.20         | 10.00       | 40.00  |
+| `claude-sonnet-4-6`  | anthropic     | `claude-sonnet-4-6`  | no          | yes    | -      | 3.00  | 0.30         | 3.75        | 15.00  |
 | `gpt-6.2-sol`        | openai        | `gpt-6.2-sol`        | yes         | yes    | low    | 2.00  | 0.10         | 2.50        | 10.00  |
 | `gpt-realtime`       | openai        | `gpt-realtime`       | no          | yes    | -      | 4.00  | 0.40         | 5.00        | 16.00  |
 | `ollama-default`     | ollama        | `llama3`             | yes         | yes    | -      | 0     | 0            | 0           | 0      |
@@ -52,8 +56,16 @@ built-in copy, for an instance that has not fetched yet.
   bills the whole request at 2× input and cache and 1.5× output, which one card cannot say (p6k's catalog SPEC
   § The long-context band). The cache write is the 30-minute retention rate. Read 2026-12-11 from OpenAI's pricing
   and model pages.
+- **The Claude 5.5 and Fable 5.2 entries** are Anthropic's published rates, read 2026-12-20 from its pricing and
+  models pages. The cache write is the 5-minute rate (1.25× input). Cache reads are 0.05× input on Sonnet and Opus
+  5.5, 0.025× on Fable 5.2 and 0.1× on Haiku 5.5. All four hold 1M tokens. **`claude-sonnet-5-5`** is the
+  recommended Anthropic entry: current, and cheaper than Sonnet 4.6.
+- **`claude-haiku-5-5`**'s rates are the **short-prompt band**, up to 100K input tokens; above it Anthropic bills
+  the whole request at 5× every rate ($0.50 / $2.50), which one card cannot say (p6k's catalog SPEC § The
+  long-context band).
 - **`claude-sonnet-4-6`**: Anthropic's published $3.00 / $15.00; cache read at 0.1× input and cache write at 1.25×
-  (5-minute TTL), derived from the input rate. Checked 2026-08-01.
+  (5-minute TTL), derived from the input rate. Checked 2026-08-01. Its context window is 1M, re-read 2026-12-20. It
+  is not retired, so it keeps no `replaced_by`; workspaces that picked it keep it.
 - **`gpt-realtime`**'s are the published text rates; realtime audio is billed per minute, which no column holds.
   It supports none of the chat features: its tools run inside a realtime session. Its voice is `cedar`.
 - **`ollama-default`** supports no tools: whether a local model handles them depends on the model, and a pick can
