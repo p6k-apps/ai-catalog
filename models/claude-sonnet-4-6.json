@@ -3,7 +3,7 @@
    "label": "Claude Sonnet 4.6",
    "model_id": "claude-sonnet-4-6",
    "provider_type": "anthropic",
-   "context_window": 200000,
+   "context_window": 1000000,
    "supports_streaming": true,
    "supports_tools": true,
    "supports_vision": true,
@@ -14,6 +14,7 @@
    "cache_write_price_per_million": "3.75",
    "output_price_per_million": "15.00",
    "pricing_configured": true,
-   "is_active": true,
-   "recommended": true
+   "is_active": false,
+   "recommended": false,
+   "replaced_by": "claude-sonnet-5-5"
 }

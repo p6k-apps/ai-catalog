@@ -1,0 +1,19 @@
+{
+   "s_id": "claude-haiku-5-5",
+   "label": "Claude Haiku 5.5",
+   "model_id": "claude-haiku-5-5",
+   "provider_type": "anthropic",
+   "context_window": 1000000,
+   "supports_streaming": true,
+   "supports_tools": true,
+   "supports_vision": true,
+   "supports_json_mode": true,
+   "supports_realtime": false,
+   "input_price_per_million": "0.10",
+   "cached_input_price_per_million": "0.01",
+   "cache_write_price_per_million": "0.125",
+   "output_price_per_million": "0.50",
+   "pricing_configured": true,
+   "is_active": true,
+   "recommended": false
+}
